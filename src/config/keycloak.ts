@@ -23,10 +23,10 @@ class KeycloakConfig {
         // get command line arguments
         const config = await getKeycloakAdminCredentials();
         const adminCredentials: KeycloakAdminCredentials = {
-          adminUsername: config.adminUsername || process.env.KEYCLOAK_ADMIN,
+          adminUsername: config.adminUsername || process.env.KEYCLOAK_ADMIN || "admin",
           adminPassword:
-            config.adminPassword || process.env.KEYCLOAK_ADMIN_PASSWORD,
-          baseUrl: config.baseUrl || process.env.KEYCLOAK_URL,
+            config.adminPassword || process.env.KEYCLOAK_ADMIN_PASSWORD || "admin",
+          baseUrl: config.baseUrl || process.env.KEYCLOAK_URL || "http://localhost:8080",
         };
         KeycloakConfig.instance = new KeycloakConfig(
           KeycloakAdminCredentialSchema.parse(adminCredentials)
